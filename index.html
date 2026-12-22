@@ -92,6 +92,115 @@
   .msg{color:var(--clay);font-weight:700;font-size:15px;min-height:22px;margin-top:10px}
   .made{margin:22px 0 0;text-align:center;font-size:12px;letter-spacing:1.5px;color:#B3AC9C;font-weight:600}
   .hidden{display:none}
+
+  /* 크리스마스 테마: 12월 1일 ~ 1월 6일에만 켜짐 (html.xmas) */
+  .snow,.greet{display:none}
+  html.xmas .hero{background:linear-gradient(180deg,#132638 0%,#1E3D52 70%,#2B5266 100%)}
+  html.xmas .hero{padding-top:calc(44px + env(safe-area-inset-top))}
+  html.xmas .hero h1{color:#FFF8E7}
+  html.xmas .hero .sub{color:#CFE0D8}
+  html.xmas .verse{color:#EDE4C8}
+  html.xmas .verse b{color:#A9BFC4}
+  html.xmas .badge{background:rgba(255,255,255,.14);color:#FFE3A3}
+  html.xmas .greet{display:block;margin:10px 0 0;font-family:"Gowun Batang",serif;font-weight:700;font-size:15px;color:#FFD27A;letter-spacing:.5px}
+  html.xmas .hill .h1{fill:#E6EDF1} html.xmas .hill .h2{fill:#F7FAFB}
+  .xstar{display:none}
+  html.xmas .xstar{display:inline;filter:drop-shadow(0 0 4px rgba(255,214,120,.9));animation:twinkle 2.6s ease-in-out infinite}
+  html.xmas .snow{display:block;position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.85;
+        background-image:radial-gradient(2px 2px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 80px 90px,#fff 50%,transparent 51%),
+          radial-gradient(2.5px 2.5px at 140px 50px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 200px 120px,#fff 50%,transparent 51%),
+          radial-gradient(2px 2px at 260px 20px,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 320px 80px,#fff 50%,transparent 51%);
+        background-size:340px 160px;animation:snow 12s linear infinite}
+  @keyframes snow{from{background-position:0 -160px}to{background-position:40px 160px}}
+  @keyframes twinkle{0%,100%{opacity:1}50%{opacity:.55}}
+  @media (prefers-reduced-motion:reduce){html.xmas .snow,html.xmas .xstar{animation:none}}
+  .flakes{display:none}
+  html.xmas .flakes{display:block;position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+  .flake{position:absolute;top:-20px;color:#fff;text-shadow:0 0 3px rgba(90,130,160,.55);will-change:transform;
+         animation:fall linear infinite}
+  @keyframes fall{from{transform:translate3d(0,-20px,0) rotate(0)}to{transform:translate3d(var(--dx),105vh,0) rotate(360deg)}}
+  .music{display:none}
+  html.xmas .music{display:flex;align-items:center;gap:6px;position:fixed;z-index:21;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));
+         font:inherit;font-size:14.5px;font-weight:700;padding:10px 14px;border:none;border-radius:999px;
+         background:#fff;color:#A0322A;box-shadow:0 3px 12px rgba(19,38,56,.25)}
+  html.xmas .music.on{background:#C9473E;color:#fff}
+  @media (prefers-reduced-motion:reduce){html.xmas .flakes{display:none}}
+  html.xmas, html.xmas body{background:#123326}
+  html.xmas body{background:linear-gradient(180deg,#1E3D52 0,#17402F 460px,#123326 100%);min-height:100vh}
+  html.xmas .bar{background:linear-gradient(180deg,rgba(18,51,38,0) 0%,#123326 40%)}
+  html.xmas .note{color:#D6E4DA} html.xmas .note b{color:#FFE3A3} html.xmas .made{color:#9FB8A8}
+  html.xmas .card{box-shadow:0 2px 4px rgba(0,0,0,.18),0 10px 24px rgba(0,0,0,.22)}
+  html.xmas .card h2 .ic{filter:saturate(1.2)}
+  .lights{display:none}
+  html.xmas .lights{display:flex;justify-content:space-between;position:absolute;left:0;right:0;top:env(safe-area-inset-top);height:22px;padding:0 6px;z-index:1;pointer-events:none;
+        background:radial-gradient(120% 30px at 50% -12px,transparent 96%,#3A5A46 97%,transparent 100%) repeat-x;background-size:52px 22px}
+  html.xmas .lights i{width:9px;height:12px;border-radius:50% 50% 45% 45%;margin-top:9px;animation:blink 1.6s ease-in-out infinite}
+  html.xmas .lights i:nth-child(4n+1){background:#FF5A4E;box-shadow:0 0 8px #FF5A4E}
+  html.xmas .lights i:nth-child(4n+2){background:#FFD24A;box-shadow:0 0 8px #FFD24A;animation-delay:.4s}
+  html.xmas .lights i:nth-child(4n+3){background:#4FD27A;box-shadow:0 0 8px #4FD27A;animation-delay:.8s}
+  html.xmas .lights i:nth-child(4n){background:#5AB4FF;box-shadow:0 0 8px #5AB4FF;animation-delay:1.2s}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+  .xtree{display:none} html.xmas .xtree{display:inline}
+  @media (prefers-reduced-motion:reduce){html.xmas .lights i{animation:none}}
+  html.xmas .bar button{background:linear-gradient(180deg,#C9473E,#A0322A);box-shadow:0 6px 16px rgba(160,50,42,.35)}
+  html.xmas .made::after{content:"  ·  MERRY CHRISTMAS";color:#C9473E}
+  /* ===== 크리스마스 고도화 (html.xmas일 때만) ===== */
+  #ybc-garland{position:fixed;top:0;left:0;right:0;height:38px;display:flex;justify-content:space-around;align-items:flex-start;padding:0 6px;pointer-events:none;z-index:9990;overflow:hidden}
+  #ybc-garland::before{content:"";position:absolute;top:4px;left:-4%;width:108%;height:12px;border-bottom:2px solid rgba(70,130,95,.8);border-radius:50%}
+  #ybc-garland .bulb{position:relative;width:10px;height:15px;border-radius:45% 45% 55% 55%;transform-origin:top center;animation:xtw 2.4s ease-in-out infinite}
+  #ybc-garland .bulb::before{content:"";position:absolute;top:-4px;left:2px;width:6px;height:4px;background:#2b3330;border-radius:2px}
+  #ybc-garland .bulb--red{background:#E8503E;box-shadow:0 0 10px rgba(232,80,62,.9)}
+  #ybc-garland .bulb--gold{background:#F6CD6A;box-shadow:0 0 10px rgba(246,205,106,.95)}
+  #ybc-garland .bulb--green{background:#3DB874;box-shadow:0 0 10px rgba(61,184,116,.85)}
+  #ybc-garland .bulb--cream{background:#FFF6DF;box-shadow:0 0 10px rgba(255,246,223,.9)}
+  #ybc-garland .orn{font-size:15px;line-height:1;transform-origin:top center;animation:xsw 2.6s ease-in-out infinite;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+  @keyframes xtw{0%,100%{opacity:.5;transform:rotate(-4deg) scale(.94)}50%{opacity:1;transform:rotate(4deg) scale(1.07)}}
+  @keyframes xsw{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+  html.xbeat #ybc-garland .bulb{opacity:1!important;filter:brightness(1.35)}
+  #ybc-snow{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9985}
+  html.xmas .glints{position:absolute;inset:0;z-index:0;pointer-events:none}
+  html.xmas .glints i{position:absolute;font-style:normal;color:#FFD86E;text-shadow:0 0 6px rgba(255,216,110,.9);animation:xgl 2.4s ease-in-out infinite}
+  @keyframes xgl{0%,100%{opacity:0;transform:scale(.5) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+  .xgift{display:none} html.xmas .xgift{display:inline}
+  /* 카드: 캔디케인 줄무늬 + 첫 카드 리본 */
+  html.xmas .card{position:relative;overflow:hidden}
+  html.xmas .card::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;
+        background:repeating-linear-gradient(-45deg,#D9463B 0 8px,#fff 8px 16px);opacity:.9}
+  html.xmas #setup .card:first-of-type::after,html.xmas #main .card:first-of-type::after{content:"🎀";position:absolute;top:2px;right:10px;font-size:26px;
+        filter:drop-shadow(0 2px 2px rgba(0,0,0,.2));transform:rotate(12deg)}
+  /* 하단 버튼: 골드 쉬머 스윕 + 비트 글로우 */
+  html.xmas .bar button{position:relative;overflow:hidden}
+  html.xmas .bar button::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;transform:skewX(-20deg);
+        background:linear-gradient(90deg,transparent,rgba(255,226,150,.55),transparent);opacity:0}
+  html.xmas .bar button:hover::after,html.xmas .bar button:focus-visible::after{animation:xshim 1.1s ease}
+  html.xmas .bar button::after{animation:xshim 1.2s ease 2s 1}
+  @keyframes xshim{0%{left:-60%;opacity:1}100%{left:120%;opacity:1}}
+  html.xbeat .bar button{box-shadow:0 0 0 3px rgba(255,214,110,.45),0 6px 20px rgba(201,71,62,.55)}
+  html.xbeat .music.on{box-shadow:0 0 0 4px rgba(255,214,110,.5),0 3px 12px rgba(19,38,56,.25)}
+  /* 캐롤 버튼·설정 팝오버·안내 토스트 */
+  html.xmas .music{transition:box-shadow .12s}
+  .music .eq{display:inline-flex;gap:2px;align-items:flex-end;height:14px;margin-right:2px}
+  .music .eq i{width:3px;background:currentColor;border-radius:2px;animation:xeq .5s ease-in-out infinite alternate}
+  .music .eq i:nth-child(2){animation-delay:-.2s} .music .eq i:nth-child(3){animation-delay:-.35s}
+  @keyframes xeq{from{height:3px}to{height:14px}}
+  .musicopt{display:none}
+  html.xmas .musicopt{display:grid;place-items:center;position:fixed;z-index:21;right:16px;bottom:calc(150px + env(safe-area-inset-bottom));
+        width:38px;height:38px;border:none;border-radius:50%;background:rgba(255,255,255,.92);font-size:17px;box-shadow:0 3px 10px rgba(19,38,56,.25)}
+  .mpop{display:none;position:fixed;z-index:22;right:16px;bottom:calc(196px + env(safe-area-inset-bottom));width:min(280px,calc(100vw - 32px));
+        background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:14.5px;color:var(--ink)}
+  .mpop.show{display:block}
+  .mpop b{display:block;margin-bottom:8px;color:#A0322A;font-size:15px}
+  .mpop label{display:block;margin:8px 0 4px;font-weight:700;color:var(--deep);font-size:13.5px}
+  .mpop select{padding:9px 36px 9px 10px;font-size:14.5px;border-radius:10px}
+  .mpop input[type=range]{-webkit-appearance:auto;appearance:auto;width:100%;height:28px;padding:0;border:none;background:none;box-shadow:none;accent-color:#C9473E}
+  .mpop .x{position:absolute;top:8px;right:10px;border:none;background:none;font-size:18px;color:var(--mute)}
+  .xtoast{position:fixed;left:50%;top:calc(46px + env(safe-area-inset-top));transform:translate(-50%,-10px);z-index:9995;max-width:calc(100vw - 32px);
+        background:rgba(20,30,40,.92);color:#fff;font-size:14px;padding:9px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s}
+  .xtoast.show{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-reduced-motion:reduce){
+    #ybc-garland .bulb,#ybc-garland .orn,html.xmas .glints i,.music .eq i{animation:none}
+    html.xmas .bar button::after{display:none}
+  }
 </style>
 </head>
 <body>
@@ -105,19 +214,60 @@
       <ellipse cx="37" cy="10" rx="5.5" ry="6.5" fill="#3E4A3F"/>
       <rect x="13" y="22" width="3" height="7" rx="1.5" fill="#3E4A3F"/><rect x="25" y="22" width="3" height="7" rx="1.5" fill="#3E4A3F"/>
     </g>
+    <path id="xstar" d="M14 0l3.1 8.9H26l-7.2 5.5 2.8 9.1L14 18l-7.6 5.5 2.8-9.1L2 8.9h8.9z" fill="#FFD27A"/>
+    <g id="xtree">
+      <rect x="13" y="38" width="6" height="7" fill="#6B4A2E"/>
+      <path d="M16 6 L30 26 H2 Z" fill="#2F7A4A"/><path d="M16 14 L32 38 H0 Z" fill="#2A6E43"/>
+      <path d="M16 0l1.6 4.4H22l-3.6 2.7 1.4 4.4L16 8.8l-3.8 2.7 1.4-4.4L10 4.4h4.4z" fill="#FFD27A"/>
+      <circle cx="11" cy="22" r="1.8" fill="#FF5A4E"/><circle cx="21" cy="20" r="1.8" fill="#FFD24A"/>
+      <circle cx="8" cy="33" r="1.8" fill="#5AB4FF"/><circle cx="18" cy="30" r="1.8" fill="#FF5A4E"/><circle cx="25" cy="34" r="1.8" fill="#FFD24A"/>
+    </g>
+    <g id="sheepx">
+      <g fill="#fff" stroke="#B9C7B0" stroke-width="1.4">
+        <circle cx="10" cy="14" r="8"/><circle cx="20" cy="9" r="9"/><circle cx="30" cy="14" r="8"/><circle cx="20" cy="18" r="8"/>
+      </g>
+      <ellipse cx="37" cy="10" rx="5.5" ry="6.5" fill="#3E4A3F"/>
+      <rect x="13" y="22" width="3" height="7" rx="1.5" fill="#3E4A3F"/><rect x="25" y="22" width="3" height="7" rx="1.5" fill="#3E4A3F"/>
+      <path d="M31.5 4 L42.5 4 L46 -7 Z" fill="#C9473E"/>
+      <rect x="30.5" y="2.5" width="13" height="3.2" rx="1.6" fill="#fff"/>
+      <circle cx="46" cy="-7" r="2.2" fill="#fff"/>
+    </g>
+    <g id="sheepr">
+      <g fill="#fff" stroke="#B9C7B0" stroke-width="1.4">
+        <circle cx="10" cy="14" r="8"/><circle cx="20" cy="9" r="9"/><circle cx="30" cy="14" r="8"/><circle cx="20" cy="18" r="8"/>
+      </g>
+      <ellipse cx="37" cy="10" rx="5.5" ry="6.5" fill="#3E4A3F"/>
+      <rect x="13" y="22" width="3" height="7" rx="1.5" fill="#3E4A3F"/><rect x="25" y="22" width="3" height="7" rx="1.5" fill="#3E4A3F"/>
+      <path d="M31.5 4 L42.5 4 L46 -7 Z" fill="#C9473E"/>
+      <rect x="30.5" y="2.5" width="13" height="3.2" rx="1.6" fill="#fff"/>
+      <circle cx="46" cy="-7" r="2.2" fill="#fff"/>
+      <circle cx="42.3" cy="11" r="2.3" fill="#FF3B30"/><circle cx="42.3" cy="11" r="4" fill="#FF3B30" opacity=".25"/>
+    </g>
+    <g id="xgift">
+      <rect x="0" y="5" width="16" height="12" rx="1.5" fill="#C9473E"/><rect x="6.5" y="5" width="3" height="12" fill="#FFD27A"/>
+      <rect x="-1" y="2" width="18" height="4" rx="1" fill="#D9564A"/><rect x="6.5" y="2" width="3" height="4" fill="#FFD27A"/>
+      <path d="M8 2 C4 -3 1 1 8 2 C12 -3 15 1 8 2Z" fill="#FFD27A"/>
+    </g>
+    <g id="xgift2">
+      <rect x="0" y="3" width="12" height="10" rx="1.5" fill="#2F7A4A"/><rect x="5" y="3" width="2.5" height="10" fill="#fff"/>
+      <rect x="-1" y="1" width="14" height="3" rx="1" fill="#3A8C57"/><circle cx="6.2" cy="0.5" r="1.8" fill="#fff"/>
+    </g>
   </defs>
 </svg>
 
 <!-- 설정 화면 -->
 <div class="hidden" id="setup">
-  <div class="hero"><div class="hero-in">
+  <div class="hero"><div class="snow"></div><div class="hero-in">
     <span class="badge">여의도침례교회 7교구</span>
     <h1>양무리 보고서</h1>
     <p class="sub">처음 한 번만 적어 두면 매주 이어서 씁니다</p>
     <svg class="hill" viewBox="0 0 400 92" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <path d="M0 60 Q90 20 200 52 T400 40 V92 H0Z" fill="#C9DCC0"/>
-      <path d="M0 78 Q120 48 240 72 T400 66 V92 H0Z" fill="#B6CFAB"/>
-      <use href="#sheep" x="268" y="22"/>
+      <path class="h1" d="M0 60 Q90 20 200 52 T400 40 V92 H0Z" fill="#C9DCC0"/>
+      <path class="h2" d="M0 78 Q120 48 240 72 T400 66 V92 H0Z" fill="#B6CFAB"/>
+      <use class="xstar" href="#xstar" x="70" y="6"/>
+      <use class="xtree" href="#xtree" x="14" y="16"/><use class="xtree" href="#xtree" x="352" y="20"/>
+      <use class="xgift" href="#xgift" x="48" y="44"/><use class="xgift" href="#xgift2" x="330" y="50"/>
+      <use class="sheep" href="#sheep" x="268" y="22"/>
     </svg>
   </div></div>
   <div class="wrap">
@@ -146,19 +296,23 @@
 
 <!-- 매주 화면 -->
 <div class="hidden" id="main">
-  <div class="hero"><div class="hero-in">
+  <div class="hero"><div class="snow"></div><div class="hero-in">
     <div class="top">
       <span class="badge" id="badge">여의도침례교회 7교구</span>
       <button class="gear" type="button" id="toSetup">⚙️ 설정</button>
     </div>
     <h1 id="title">양무리 보고서</h1>
     <p class="sub" id="who"></p>
-    <p class="verse">“서로 돌아보아 사랑과 선행을 격려하며”<b>히브리서 10:24</b></p>
+    <p class="greet">Merry Christmas 🎄</p>
+    <p class="verse" id="verse">“서로 돌아보아 사랑과 선행을 격려하며”<b>히브리서 10:24</b></p>
     <svg class="hill" viewBox="0 0 400 92" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <path d="M0 60 Q90 20 200 52 T400 40 V92 H0Z" fill="#C9DCC0"/>
-      <path d="M0 78 Q120 48 240 72 T400 66 V92 H0Z" fill="#B6CFAB"/>
-      <use href="#sheep" x="250" y="24"/>
-      <use href="#sheep" x="238" y="36" transform="translate(600 0) scale(-1 1)"/>
+      <path class="h1" d="M0 60 Q90 20 200 52 T400 40 V92 H0Z" fill="#C9DCC0"/>
+      <path class="h2" d="M0 78 Q120 48 240 72 T400 66 V92 H0Z" fill="#B6CFAB"/>
+      <use class="xstar" href="#xstar" x="70" y="4"/>
+      <use class="xtree" href="#xtree" x="14" y="16"/><use class="xtree" href="#xtree" x="352" y="22"/>
+      <use class="xgift" href="#xgift" x="48" y="44"/><use class="xgift" href="#xgift2" x="330" y="52"/>
+      <use class="sheep" href="#sheep" x="250" y="24"/>
+      <use class="sheep" href="#sheep" x="238" y="36" transform="translate(600 0) scale(-1 1)"/>
     </svg>
   </div></div>
 
@@ -207,6 +361,17 @@
   <div class="bar"><button type="button" id="go">보고서 열기</button></div>
 </div>
 
+<button class="music" id="music" type="button" aria-pressed="false" title="길게 누르면 곡·볼륨 설정">🎵 캐롤 켜기</button>
+<button class="musicopt" id="musicOpt" type="button" aria-label="캐롤 설정">⚙️</button>
+<div class="mpop" id="musicPop" role="dialog" aria-label="캐롤 설정">
+  <button class="x" id="mClose" type="button" aria-label="닫기">✕</button>
+  <b>🎄 캐롤 설정</b>
+  <label for="mSong">곡</label><select id="mSong"></select>
+  <label for="mVol">볼륨</label><input id="mVol" type="range" min="0" max="100">
+  <label for="mTempo">빠르기 <span id="mTempoV"></span></label><input id="mTempo" type="range" min="70" max="140" step="5">
+</div>
+<div class="xtoast" id="xtoast" role="status" aria-live="polite"></div>
+
 <script>
 const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSd0ziErSiy46rZuXFgUC7Rc4_VF1SebNVKIntjRqjeAXU5ucg/viewform';
 const E = { date:'1740157490', place:'1000813610', reporter:'1278309640', flock:'80841486',
@@ -219,6 +384,242 @@ const FLOCKS = ['7-01(이진용/김희순 목자)','7-02(이상만/김은순 목
  '7-27(안현상 목자)-형제1','7-28(이금호 목자)','7-29(정성윤 목자)','7-30(정수경 목자)','7-32(장지훈 목자)-형제2',
  '7-33(정하리 목자)','7-34(박지예 목자)','기타 양무리'];
 const KEY = 'flock_report_v1';
+
+// ---------- 크리스마스 효과: 전구 가랜드 + 눈·스파클 캔버스 (중복 실행 방지) ----------
+function startChristmasFX() {
+  if (window.__YBC_CHRISTMAS_FX__) return;
+  window.__YBC_CHRISTMAS_FX__ = true;
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 전구 줄: 전구 사이사이에 리본·별·미니 양 오너먼트, 반짝임 주기는 제각각
+  const g = document.createElement('div'); g.id = 'ybc-garland'; g.setAttribute('aria-hidden', 'true');
+  const colors = ['red', 'gold', 'green', 'cream'], orn = ['🎀', '⭐', '🐑'];
+  const count = Math.max(10, Math.min(26, Math.floor(window.innerWidth / 34)));
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('span');
+    if (i % 4 === 3) { el.className = 'orn'; el.textContent = orn[(i >> 2) % 3]; }
+    else { el.className = 'bulb bulb--' + colors[i % 4]; }
+    el.style.marginTop = (6 + (i * 7 % 3) * 3) + 'px';
+    el.style.animationDuration = (1.4 + Math.random() * 2.2).toFixed(2) + 's';
+    el.style.animationDelay = (-Math.random() * 3).toFixed(2) + 's';
+    g.appendChild(el);
+  }
+  document.body.appendChild(g);
+  if (reduce) return;
+
+  // 눈송이(크기·속도 제각각) + 금빛 4각 스파클. 클릭은 전부 통과(pointer-events:none)
+  const cv = document.createElement('canvas'); cv.id = 'ybc-snow'; cv.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(cv);
+  const c = cv.getContext('2d'); if (!c) return;
+  let W = 0, H = 0, flakes = [], sparks = [];
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.floor(W * dpr); cv.height = Math.floor(H * dpr); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.min(70, Math.max(28, Math.floor(W * H / 18000)));
+    flakes = Array.from({length: n}, () => ({x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 3,
+      vy: 0.4 + Math.random() * 1.1, dx: (Math.random() - 0.5) * 0.5, ph: Math.random() * 6.28, a: 0.35 + Math.random() * 0.5}));
+    sparks = Array.from({length: 14}, () => ({x: Math.random() * W, y: Math.random() * H, s: 3 + Math.random() * 5,
+      ph: Math.random() * 6.28, sp: 0.03 + Math.random() * 0.05, vy: 0.15 + Math.random() * 0.3}));
+  }
+  function star4(x, y, s, a) {
+    c.save(); c.globalAlpha = a; c.fillStyle = '#FFD86E'; c.beginPath();
+    c.moveTo(x, y - s); c.quadraticCurveTo(x, y, x + s, y); c.quadraticCurveTo(x, y, x, y + s);
+    c.quadraticCurveTo(x, y, x - s, y); c.quadraticCurveTo(x, y, x, y - s); c.fill(); c.restore();
+  }
+  resize(); window.addEventListener('resize', resize, {passive: true});
+  function tick() {
+    if (!document.hidden) {
+      c.clearRect(0, 0, W, H);
+      for (const f of flakes) {
+        f.ph += 0.015; f.y += f.vy; f.x += f.dx + Math.sin(f.ph) * 0.35;
+        if (f.y > H + 8) { f.y = -8; f.x = Math.random() * W; }
+        if (f.x > W + 8) f.x = -8; if (f.x < -8) f.x = W + 8;
+        c.beginPath(); c.arc(f.x, f.y, f.r, 0, 6.2832); c.fillStyle = 'rgba(255,252,245,' + f.a + ')'; c.fill();
+      }
+      for (const p of sparks) {
+        p.ph += p.sp; p.y += p.vy; if (p.y > H + 10) { p.y = -10; p.x = Math.random() * W; }
+        const a = Math.max(0, Math.sin(p.ph)); if (a > 0.05) star4(p.x, p.y, p.s * (0.6 + a * 0.4), a * 0.85);
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+// ---------- 크리스마스 테마 (매년 12/1 ~ 1/6 자동, 저장된 설정과 무관) ----------
+(function () {
+  if (window.__YBC_XMAS_THEME__) return; window.__YBC_XMAS_THEME__ = true;
+  const now = new Date(), m = now.getMonth() + 1, d = now.getDate();
+  const q = new URLSearchParams(location.search).get('xmas');
+  const on = q === '1' ? true : q === '0' ? false : (m === 12 || (m === 1 && d <= 6));
+  if (!on) return;
+  document.documentElement.classList.add('xmas');
+  document.querySelector('meta[name="theme-color"]').setAttribute('content', '#132638');
+  document.querySelectorAll('.hill use.sheep').forEach((u, i) => u.setAttribute('href', i === 2 ? '#sheepr' : '#sheepx'));
+  document.getElementById('verse').innerHTML = '“오늘날 다윗의 동네에 너희를 위하여 구주가 나셨으니 곧 그리스도 주시니라”<b>누가복음 2:11</b>';
+  // 머리 영역 금빛 별빛 파티클
+  document.querySelectorAll('.hero').forEach(h => {
+    const box = document.createElement('div'); box.className = 'glints'; box.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 9; i++) { const s = document.createElement('i'); s.textContent = '✦';
+      s.style.cssText = 'left:' + (6 + Math.random() * 88) + '%;top:' + (8 + Math.random() * 60) + '%;font-size:' + (7 + Math.random() * 7) + 'px;animation-duration:' + (1.6 + Math.random() * 2.4).toFixed(2) + 's;animation-delay:-' + (Math.random() * 3).toFixed(2) + 's';
+      box.appendChild(s); }
+    h.insertBefore(box, h.firstChild);
+  });
+  startChristmasFX();
+  startCarol();
+})();
+
+// ---------- 캐롤: Web Audio로 직접 합성 (외부 음원 없음 → 소리 파일 오류 없음) ----------
+function startCarol() {
+  if (window.__YBC_CAROL__) return; window.__YBC_CAROL__ = true;
+  const btn = document.getElementById('music'), opt = document.getElementById('musicOpt'), pop = document.getElementById('musicPop');
+  const toastEl = document.getElementById('xtoast'), PREF = 'flock_xmas_music', SET = 'flock_xmas_music_set';
+  const hz = n => { const mm = n.match(/^([A-G])(#?)(\d)$/); const k = {C:0,D:2,E:4,F:5,G:7,A:9,B:11}[mm[1]] + (mm[2] ? 1 : 0); return 440 * Math.pow(2, (k - 9) / 12 + (+mm[3] - 4)); };
+  const CH = {C:['C4','E4','G4','C3'], F:['F4','A4','C5','F2'], G:['G4','B4','D5','G2'], D:['D4','F#4','A4','D3'], E:['E4','G#4','B4','E3'], Am:['A4','C5','E5','A2']};
+  // 곡: 모두 저작권이 끝난 옛 캐롤. '음 박자,…|코드' (코드 2개면 마디 앞·뒤 절반)
+  const JV = ['G4 1,E5 1,D5 1,C5 1|C','G4 3,G4 .5,G4 .5|C','G4 1,E5 1,D5 1,C5 1|C','A4 4|F','A4 1,F5 1,E5 1,D5 1|F','B4 4|G','G5 1,G5 1,F5 1,D5 1|G','E5 4|C',
+              'G4 1,E5 1,D5 1,C5 1|C','G4 4|C','G4 1,E5 1,D5 1,C5 1|C','A4 3,A4 1|F','A4 1,F5 1,E5 1,D5 1|F','G5 1,G5 1,G5 1,G5 1|G','A5 1,G5 1,F5 1,D5 1|G','C5 4|C'];
+  const JC = ['E5 1,E5 1,E5 2|C','E5 1,E5 1,E5 2|C','E5 1,G5 1,C5 1.5,D5 .5|C','E5 4|C','F5 1,F5 1,F5 1.5,F5 .5|F','F5 1,E5 1,E5 1,E5 .5,E5 .5|C','E5 1,D5 1,D5 1,E5 1|D','D5 2,G5 2|G',
+              'E5 1,E5 1,E5 2|C','E5 1,E5 1,E5 2|C','E5 1,G5 1,C5 1.5,D5 .5|C','E5 4|C','F5 1,F5 1,F5 1,F5 1|F','F5 1,E5 1,E5 1,E5 .5,E5 .5|C','G5 1,G5 1,F5 1,D5 1|G','C5 4|C'];
+  const WW = ['- 2,G4 1|','C5 1,C5 .5,D5 .5,C5 .5,B4 .5|C','A4 1,A4 1,A4 1|F','D5 1,D5 .5,E5 .5,D5 .5,C5 .5|D','B4 1,G4 1,G4 1|G','E5 1,E5 .5,F5 .5,E5 .5,D5 .5|E','C5 1,A4 1,G4 .5,G4 .5|Am','A4 1,D5 1,B4 1|G','C5 2,G4 1|C',
+              'C5 1,C5 .5,D5 .5,C5 .5,B4 .5|C','A4 1,A4 1,A4 1|F','D5 1,D5 .5,E5 .5,D5 .5,C5 .5|D','B4 1,G4 1,G4 1|G','E5 1,E5 .5,F5 .5,E5 .5,D5 .5|E','C5 1,A4 1,G4 .5,G4 .5|Am','A4 1,D5 1,B4 1|G','C5 3|C'];
+  const DH = ['G5 1.5,F5 .5,E5 1,D5 1|C','C5 1,D5 1,E5 1,C5 1|C','D5 .5,E5 .5,F5 .5,D5 .5,E5 1.5,D5 .5|G C','C5 1,B4 1,C5 2|G C',
+              'G5 1.5,F5 .5,E5 1,D5 1|C','C5 1,D5 1,E5 1,C5 1|C','D5 .5,E5 .5,F5 .5,D5 .5,E5 1.5,D5 .5|G C','C5 1,B4 1,C5 2|G C',
+              'D5 1.5,E5 .5,F5 1,D5 1|G','E5 1.5,F5 .5,G5 1,D5 1|C G','E5 .5,F#5 .5,G5 1,A5 .5,B5 .5,C6 1|D G','B5 1,A5 1,G5 2|D G',
+              'G5 1.5,F5 .5,E5 1,D5 1|C','C5 1,D5 1,E5 1,C5 1|C','A5 .5,A5 .5,A5 .5,A5 .5,G5 1.5,F5 .5|F C','E5 1,D5 1,C5 2|G C'];
+  const SONGS = [
+    {name: '징글벨 (신나게)', parts: [[JV.concat(JC, JC), 4, 0.33]]},
+    {name: 'We Wish You a Merry Christmas', parts: [[WW, 3, 0.34]]},
+    {name: '창 밖을 보라 (Deck the Halls)', parts: [[DH, 4, 0.34]]},
+    {name: '3곡 메들리', parts: [[JV.concat(JC, JC), 4, 0.33], [WW, 3, 0.34], [DH, 4, 0.34]]}
+  ];
+  let set = {song: 3, vol: 0.7, tempo: 1.0};
+  try { Object.assign(set, JSON.parse(localStorage.getItem(SET)) || {}); } catch (e) {}
+  const saveSet = () => { try { localStorage.setItem(SET, JSON.stringify(set)); } catch (e) {} };
+
+  let ac = null, out = null, noise = null, timer = null, playing = false, EV = [], LOOP = 1, t0 = 0, idx = 0, lap = 0;
+  function build() {
+    EV = []; let T = 0;
+    SONGS[set.song].parts.forEach(([bars, meter, beat0]) => {
+      const beat = beat0 / set.tempo;
+      bars.forEach(bar => {
+        const [mel, chs] = bar.split('|'); const cl = (chs || '').split(' ').filter(Boolean);
+        for (let k = 0; k < meter; k++) {
+          const bt = T + k * beat, c = CH[cl[Math.min(cl.length - 1, Math.floor(k * cl.length / meter))]];
+          if (c) { if (k === 0 || (meter === 4 && k === 2)) EV.push([bt, 'bass', hz(c[3]), beat * 0.9]);
+                   else c.slice(0, 3).forEach(n => EV.push([bt, 'chord', hz(n) / 2, beat * 0.45])); }
+          EV.push([bt, 'bell', 0, 0.16]); EV.push([bt + beat / 2, 'bell', 0, 0.08]);
+          if (k % 2 === 1) EV.push([bt, 'chime', 0, 0]);
+        }
+        let mt = T;
+        mel.split(',').forEach(x => { const [n, b] = x.trim().split(' '); const dd = parseFloat(b) * beat; if (n !== '-') EV.push([mt, 'lead', hz(n), dd * 0.9]); mt += dd; });
+        T = mt;
+      });
+    });
+    EV.sort((a, b) => a[0] - b[0]); LOOP = T + 0.8;
+  }
+  function env(gn, t, peak, dec) { gn.gain.setValueAtTime(0.0001, t); gn.gain.exponentialRampToValueAtTime(peak, t + 0.01); gn.gain.exponentialRampToValueAtTime(0.0001, t + 0.01 + dec); }
+  function osc(t, f, dur, type, vol, cut) {
+    const o = ac.createOscillator(), gn = ac.createGain(), lp = ac.createBiquadFilter();
+    o.type = type; o.frequency.value = f; lp.type = 'lowpass'; lp.frequency.value = cut;
+    o.connect(lp); lp.connect(gn); gn.connect(out); env(gn, t, vol, Math.max(0.12, dur)); o.start(t); o.stop(t + dur + 0.3);
+  }
+  function pulse(at) {                         // 비트에 맞춰 전구·버튼이 살짝 반짝
+    const ms = Math.max(0, (at - ac.currentTime) * 1000);
+    setTimeout(() => { if (!playing) return; document.documentElement.classList.add('xbeat'); setTimeout(() => document.documentElement.classList.remove('xbeat'), 130); }, ms);
+  }
+  function hit(e, t) {
+    const [, kind, f, dur] = e;
+    if (kind === 'lead') { osc(t, f, dur, 'square', 0.12, 2600); osc(t, f * 2, Math.min(dur, 0.4), 'sine', 0.05, 8000); }
+    else if (kind === 'chord') osc(t, f, dur, 'triangle', 0.07, 1800);
+    else if (kind === 'chime') osc(t, hz('E6'), 0.35, 'sine', 0.035, 9000);
+    else if (kind === 'bass') {
+      osc(t, f, dur, 'triangle', 0.42, 900);
+      const k = ac.createOscillator(), gn = ac.createGain(); k.frequency.setValueAtTime(130, t); k.frequency.exponentialRampToValueAtTime(45, t + 0.12);
+      k.connect(gn); gn.connect(out); env(gn, t, 0.42, 0.15); k.start(t); k.stop(t + 0.25); pulse(t);
+    } else {
+      const sn = ac.createBufferSource(), hp = ac.createBiquadFilter(), gn = ac.createGain();
+      sn.buffer = noise; hp.type = 'highpass'; hp.frequency.value = 7000; sn.connect(hp); hp.connect(gn); gn.connect(out);
+      env(gn, t, dur, 0.08); sn.start(t); sn.stop(t + 0.15);
+    }
+  }
+  function pump() {                            // 1초 앞까지만 예약 → 가볍게 무한 반복
+    if (!ac || !EV.length) return;
+    const until = ac.currentTime + 1.0;
+    for (let guard = 0; guard < 400; guard++) {
+      const e = EV[idx], at = t0 + lap * LOOP + e[0];
+      if (at > until) break;
+      if (at > ac.currentTime - 0.05) hit(e, at);
+      idx++; if (idx >= EV.length) { idx = 0; lap++; }
+    }
+  }
+  function toast(msg, ms) {
+    toastEl.textContent = msg; toastEl.classList.add('show');
+    clearTimeout(toast.t); toast.t = setTimeout(() => toastEl.classList.remove('show'), ms || 3200);
+  }
+  function show(onOff) {
+    btn.classList.toggle('on', onOff); btn.setAttribute('aria-pressed', onOff ? 'true' : 'false');
+    btn.innerHTML = onOff ? '<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>캐롤 끄기 ♫' : '🎵 캐롤 켜기';
+  }
+  const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let warned = false;
+  function play() {
+    // ※ 반드시 버튼 click 안에서 바로 실행: 오디오 생성 → resume() 동기 호출 → 예약 시작
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    if (!ac) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { toast('이 브라우저는 캐롤 재생을 지원하지 않아요'); console.warn('[캐롤] Web Audio 미지원'); return; }
+      ac = new AC(); out = ac.createGain(); out.connect(ac.destination);
+      noise = ac.createBuffer(1, Math.floor(ac.sampleRate * 0.2), ac.sampleRate);
+      const nd = noise.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+    }
+    const r = ac.resume();
+    const u = ac.createBufferSource(); u.buffer = ac.createBuffer(1, 1, 22050); u.connect(ac.destination); u.start(0);   // 아이폰 소리 잠금 해제
+    out.gain.value = set.vol * 0.5;
+    build(); t0 = ac.currentTime + 0.12; idx = 0; lap = 0; playing = true;
+    clearInterval(timer); pump(); timer = setInterval(pump, 200);
+    show(true);
+    if (r && r.catch) r.catch(err => console.warn('[캐롤] resume 실패', err));
+    setTimeout(() => {
+      if (!ac || ac.state !== 'running') { console.warn('[캐롤] 오디오가 켜지지 않음:', ac && ac.state); show(false); playing = false; clearInterval(timer);
+        toast('소리를 켜지 못했어요. 「캐롤 켜기」를 한 번 더 눌러 주세요'); }
+      else if (isIOS && !warned) { warned = true; toast('🔈 소리가 안 들리면 무음 스위치를 끄고 볼륨을 올려 주세요', 4000); }
+    }, 450);
+  }
+  function stop() { playing = false; clearInterval(timer); if (ac) { ac.close(); ac = null; } show(false); }
+  function restartIfPlaying() { if (playing && ac) { build(); t0 = ac.currentTime + 0.1; idx = 0; lap = 0; } }
+
+  // 버튼: 누르면 켜기/끄기, 길게 누르거나 ⚙를 누르면 곡·볼륨·빠르기
+  let lp = null, longed = false;
+  btn.addEventListener('pointerdown', () => { longed = false; lp = setTimeout(() => { longed = true; pop.classList.add('show'); }, 550); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => btn.addEventListener(ev, () => clearTimeout(lp)));
+  btn.addEventListener('contextmenu', e => e.preventDefault());
+  btn.addEventListener('click', () => {
+    if (longed) { longed = false; return; }
+    if (playing) { stop(); try { localStorage.setItem(PREF, 'off'); } catch (e) {} }
+    else { play(); try { localStorage.setItem(PREF, 'on'); } catch (e) {} }
+  });
+  opt.addEventListener('click', () => pop.classList.toggle('show'));
+  const sel = document.getElementById('mSong'), vol = document.getElementById('mVol'), tem = document.getElementById('mTempo'), temv = document.getElementById('mTempoV');
+  sel.innerHTML = SONGS.map((s, i) => '<option value="' + i + '">' + s.name + '</option>').join('');
+  sel.value = set.song; vol.value = Math.round(set.vol * 100); tem.value = Math.round(set.tempo * 100); temv.textContent = tem.value + '%';
+  sel.addEventListener('change', () => { set.song = +sel.value; saveSet(); restartIfPlaying(); });
+  vol.addEventListener('input', () => { set.vol = vol.value / 100; saveSet(); if (out) out.gain.value = set.vol * 0.5; });
+  tem.addEventListener('input', () => { set.tempo = tem.value / 100; temv.textContent = tem.value + '%'; saveSet(); });
+  tem.addEventListener('change', restartIfPlaying);
+  document.getElementById('mClose').addEventListener('click', () => pop.classList.remove('show'));
+  btn.innerHTML = '🎵 캐롤 켜기';
+
+  // 전에 켜 두신 분은 화면을 처음 누를 때 다시 켜짐(휴대폰은 누르기 전엔 소리를 못 냄)
+  let pref = null; try { pref = localStorage.getItem(PREF); } catch (e) {}
+  if (pref === 'on') document.addEventListener('click', function once(e) {
+    document.removeEventListener('click', once, true);
+    if (!playing && !btn.contains(e.target) && !pop.contains(e.target) && e.target !== opt) play();
+  }, true);
+  document.addEventListener('visibilitychange', () => { if (document.hidden && playing) stop(); });
+}
+
 const $ = id => document.getElementById(id);
 
 let cfg = null;
